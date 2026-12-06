@@ -13,6 +13,13 @@ The installer contains no game files. It checks your `Gods-XP.exe`, then rebuild
 
 It needs Windows PowerShell, which comes with Windows. If the game is in Program Files, run `install.bat` as administrator.
 
+## Russian translation (optional)
+The installer asks whether to install the Russian translation. Type `Y` for Russian, or just press Enter for English. To switch later, run `install.bat` again and answer the other way.
+
+Everything is translated: dialogue, quests, items, the interface, the alchemy book, and the names of people, places and creatures. Start a new game for the Russian names and quest journal. Dialogue, items and the interface switch on an existing save too.
+
+The Russian version uses a slightly different `Gods-XP.exe`, so that Russian text displays correctly on any Windows language. The translation is the mod author's own. It is not based on any other Russian translation of the game. The options screen still shows English, because its text is part of an image.
+
 ## Uninstall
 Run `uninstall.bat` and give it the same game folder. It restores the files from `mod_backup`. Saves started with the mod may not work afterwards.
 

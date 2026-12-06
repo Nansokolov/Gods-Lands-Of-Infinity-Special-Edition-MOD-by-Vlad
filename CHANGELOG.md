@@ -2,6 +2,12 @@
 
 Version 1.8. Most of this needs a new game.
 
+## Russian translation (optional, December 2026)
+- The installer can add a full Russian translation: all dialogue (including lines that were stored inside characters), quests, item names and descriptions, the interface, the alchemy book, and the names of people, places and creatures.
+- Russian text displays on any Windows language (the Russian version uses an adjusted exe).
+- A few leftover Slovak developer lines that the original game showed are now proper text in Russian.
+- Not translated: the options screen (its text is part of an image), and the elvish phrases, which stay elvish.
+
 ## New in 1.8
 - **Four-level dungeon** under Slavingrad, opened by the Undercroft Warden (300 gold):
   - Level 1, the Undercroft: wolves, goblins and gorons; boss Greyfang.

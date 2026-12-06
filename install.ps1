@@ -1,4 +1,5 @@
 # GODS: Lands of Infinity SE - MOD by Vlad. Rebuilds patch.file and Gods-XP.exe from the player's own game plus files\mod.delta.gz (gzip-compressed delta).
+# Optional Russian translation: files\mod_ru.delta.gz turns the freshly built English mod files into the Russian ones (same delta format; sources = data.file, English mod patch.file, English mod exe).
 param([string]$GameDir)
 $ErrorActionPreference = 'Stop'
 $cs = @'
@@ -57,12 +58,26 @@ try {
     $srcExe = Join-Path $GameDir 'Exe\Gods-XP.exe'; $srcPatch = Join-Path $GameDir 'patch.file'
     $fresh = $true
   }
+  $ruDelta = Join-Path $here 'files\mod_ru.delta.gz'
+  $useRu = $false
+  if (Test-Path -LiteralPath $ruDelta) {
+    $a = Read-Host 'Install the Russian translation too? Type Y and press Enter for Russian, or just press Enter for English'
+    $useRu = ($a -match '^\s*[yY]')
+  }
   Write-Host 'Checking your game...'
   if (-not [GodsMod]::IsOriginalExe($srcExe)) { throw 'Your Gods-XP.exe is not the version this mod supports, or it is already modified. Nothing was changed.' }
   $tmp = Join-Path $GameDir 'mod_tmp'
   New-Item -ItemType Directory -Force -Path $tmp | Out-Null
   Write-Host 'Building the mod files...'
   [void][GodsMod]::Build((Join-Path $here 'files\mod.delta.gz'), (Join-Path $GameDir 'data.file'), $srcPatch, $srcExe, $tmp)
+  if ($useRu) {
+    Write-Host 'Applying the Russian translation...'
+    $tmpRu = Join-Path $tmp 'ru'
+    New-Item -ItemType Directory -Force -Path $tmpRu | Out-Null
+    [void][GodsMod]::Build($ruDelta, (Join-Path $GameDir 'data.file'), (Join-Path $tmp 'patch.file'), (Join-Path $tmp 'Exe_Gods-XP.exe'), $tmpRu)
+    Move-Item -LiteralPath (Join-Path $tmpRu 'patch.file') -Destination (Join-Path $tmp 'patch.file') -Force
+    Move-Item -LiteralPath (Join-Path $tmpRu 'Exe_Gods-XP.exe') -Destination (Join-Path $tmp 'Exe_Gods-XP.exe') -Force
+  }
   if ($fresh) {
     New-Item -ItemType Directory -Force -Path $bak | Out-Null
     Copy-Item -LiteralPath $srcExe -Destination (Join-Path $bak 'Gods-XP.exe') -Force
@@ -73,7 +88,8 @@ try {
   Move-Item -LiteralPath (Join-Path $tmp 'Exe_Gods-XP.exe') -Destination (Join-Path $GameDir 'Exe\Gods-XP.exe') -Force
   Remove-Item -LiteralPath $tmp -Recurse -Force
   Write-Host ''
-  Write-Host 'Mod installed. Start a NEW GAME to see the new content.'
+  if ($useRu) { Write-Host 'Mod installed with the Russian translation. Start a NEW GAME to see the new content and the Russian names and quests.' }
+  else { Write-Host 'Mod installed. Start a NEW GAME to see the new content.' }
 } catch {
   if ($tmp -and (Test-Path -LiteralPath $tmp)) { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   Write-Host ''
